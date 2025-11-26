@@ -1,0 +1,1880 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>考研知识点记录本 - 云端版</title>
+<style>
+/* 基础样式 - 移动优化 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f8fafc;
+    color: #1e293b;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* 简化的容器样式 */
+.container {
+    max-width: 100%;
+    padding: 0 1rem;
+    margin: 0 auto;
+}
+
+/* 登录容器 - 移动优化 */
+.login-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);
+    z-index: 1000;
+    padding: 1rem;
+}
+
+.login-card {
+    background: white;
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    padding: 1.5rem;
+    width: 100%;
+    max-width: 28rem;
+}
+
+/* 应用容器 */
+.app-container {
+    display: none;
+    min-height: 100vh;
+    background-color: #f8fafc;
+}
+
+/* 表单样式 - 移动优化 */
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #374151;
+    margin-bottom: 0.25rem;
+}
+
+.form-input, .form-select, .form-textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #d1d5db;
+    border-radius: 0.375rem;
+    font-size: 1rem;
+    background-color: white;
+}
+
+.form-textarea {
+    resize: vertical;
+    min-height: 4rem;
+}
+
+/* 按钮样式 - 移动优化 */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem 1rem;
+    border: none;
+    border-radius: 0.375rem;
+    font-size: 1rem;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.15s ease-in-out;
+}
+
+.btn-primary {
+    background-color: #3b82f6;
+    color: white;
+}
+
+.btn-primary:active {
+    background-color: #2563eb;
+}
+
+.btn-secondary {
+    background-color: #10b981;
+    color: white;
+}
+
+.btn-secondary:active {
+    background-color: #059669;
+}
+
+.btn-full {
+    width: 100%;
+}
+
+/* 卡片样式 - 移动优化 */
+.card {
+    background: white;
+    border-radius: 0.5rem;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+
+/* 知识点项样式 - 移动优化 */
+.knowledge-item {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.5rem;
+    padding: 1rem;
+    margin-bottom: 0.75rem;
+}
+
+.knowledge-item.mastered {
+    background-color: #f0fdf4;
+    border-color: #22c55e;
+}
+
+.knowledge-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0.5rem;
+}
+
+.knowledge-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #1e40af;
+    word-wrap: break-word;
+    flex-grow: 1;
+    margin-right: 1rem;
+}
+
+.knowledge-actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-shrink: 0;
+}
+
+.knowledge-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.25rem;
+    font-size: 1.25rem;
+}
+
+.knowledge-content {
+    font-size: 0.9rem;
+    color: #334155;
+    line-height: 1.5;
+    margin-bottom: 0.5rem;
+    white-space: pre-wrap;
+}
+
+/* 头部样式 - 移动优化 */
+.header {
+    background: white;
+    border-bottom: 1px solid #e2e8f0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 0;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+}
+
+.user-name {
+    font-weight: 500;
+}
+
+.header-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.header-btn {
+    background: none;
+    border: none;
+    color: #3b82f6;
+    cursor: pointer;
+    font-size: 0.875rem;
+    text-decoration: none;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+}
+
+.header-btn.danger {
+    color: #ef4444;
+}
+
+/* 提示消息 */
+.toast {
+    position: fixed;
+    top: 1rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(-100px);
+    background-color: #10b981;
+    color: white;
+    padding: 0.75rem 1rem;
+    border-radius: 0.375rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    opacity: 0;
+    transition: all 0.3s ease-in-out;
+    z-index: 2000;
+    max-width: 80%;
+}
+
+.toast.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+}
+
+/* 同步状态 */
+.sync-status {
+    position: fixed;
+    bottom: 1rem;
+    right: 1rem;
+    background-color: rgba(0, 0, 0, 0.7);
+    color: white;
+    padding: 0.5rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    display: none;
+    z-index: 1000;
+    max-width: 300px;
+    text-align: center;
+    line-height: 1.4;
+}
+
+.sync-status.show {
+    display: block;
+}
+
+/* 简化的加载动画 */
+.loading {
+    display: inline-block;
+    width: 1.25rem;
+    height: 1.25rem;
+    border: 2px solid #f3f4f6;
+    border-top: 2px solid #3b82f6;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* 图片上传区域 - 移动优化 */
+.image-upload-area {
+    border: 2px dashed #d1d5db;
+    border-radius: 0.5rem;
+    padding: 1rem;
+    text-align: center;
+    cursor: pointer;
+    margin-bottom: 0.5rem;
+}
+
+.image-preview-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.image-preview {
+    position: relative;
+    width: 60px;
+    height: 60px;
+    border-radius: 0.375rem;
+    overflow: hidden;
+    border: 1px solid #e5e7eb;
+}
+
+.image-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.image-preview-remove {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background-color: rgba(239, 68, 68, 0.8);
+    color: white;
+    border: none;
+    border-radius: 0 0 0 0.375rem;
+    width: 16px;
+    height: 16px;
+    font-size: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+/* 知识点中的图片样式 */
+.knowledge-images {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0.5rem 0;
+}
+
+.knowledge-image {
+    width: 80px;
+    height: 80px;
+    border-radius: 0.375rem;
+    overflow: hidden;
+    border: 1px solid #e5e7eb;
+    cursor: pointer;
+}
+
+.knowledge-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* 图片预览模态框 */
+.image-preview-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.8);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    padding: 1rem;
+}
+
+.image-preview-modal.show {
+    display: flex;
+}
+
+.image-preview-content {
+    max-width: 90%;
+    max-height: 90%;
+    position: relative;
+}
+
+.image-preview-content img {
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 0.5rem;
+}
+
+.image-preview-close {
+    position: absolute;
+    top: -40px;
+    right: 0;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 2rem;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.image-preview-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.image-preview-nav.prev {
+    left: 10px;
+}
+
+.image-preview-nav.next {
+    right: 10px;
+}
+
+.image-preview-counter {
+    position: absolute;
+    bottom: -40px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    color: white;
+    font-size: 0.875rem;
+}
+
+/* 筛选器样式 */
+.filter-section {
+    background: white;
+    border-radius: 0.5rem;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+    padding: 1rem;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.filter-label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #374151;
+    white-space: nowrap;
+}
+
+.filter-select {
+    flex-grow: 1;
+}
+
+.clear-filter-btn {
+    background: none;
+    border: none;
+    color: #6b7280;
+    cursor: pointer;
+    font-size: 0.875rem;
+    padding: 0.5rem;
+    border-radius: 0.375rem;
+}
+
+/* 标签样式 */
+.knowledge-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    margin-top: 0.5rem;
+}
+
+.knowledge-tag {
+    display: inline-block;
+    background-color: #e0e7ff;
+    color: #3730a3;
+    padding: 0.125rem 0.5rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+}
+
+/* 统计卡片 */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.stat-card {
+    background: white;
+    border-radius: 0.5rem;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+    padding: 0.75rem;
+    text-align: center;
+}
+
+.stat-label {
+    font-size: 0.75rem;
+    color: #64748b;
+    margin-bottom: 0.25rem;
+}
+
+.stat-value {
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+/* 加载遮罩 */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+</style>
+</head>
+<body>
+<!-- 加载遮罩 -->
+<div id="loading-overlay" class="loading-overlay">
+    <div style="text-align: center;">
+        <div class="loading"></div>
+        <p style="margin-top: 0.5rem; color: #374151;">正在初始化应用...</p>
+        <p id="loading-status" style="font-size: 0.875rem; color: #64748b; margin-top: 0.25rem;"></p>
+    </div>
+</div>
+
+<!-- 登录界面 -->
+<div id="login-container" class="login-container">
+    <div class="login-card">
+        <h2 style="font-size: 1.25rem; font-weight: 700; text-align: center; margin-bottom: 1.5rem;">🎓 考研知识点记录本</h2>
+        
+        <form id="login-form">
+            <div class="form-group">
+                <label for="username" class="form-label">用户名</label>
+                <input type="text" id="username" class="form-input" placeholder="输入您的用户名" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="password" class="form-label">密码</label>
+                <input type="password" id="password" class="form-input" placeholder="输入您的密码" required>
+            </div>
+            
+            <div class="form-group">
+                <label style="display: flex; align-items: center; font-size: 0.875rem; color: #64748b;">
+                    <input type="checkbox" id="use-local" style="margin-right: 0.5rem;">
+                    使用本地存储（离线模式）
+                </label>
+            </div>
+            
+            <button type="submit" class="btn btn-primary btn-full" id="login-btn">
+                <span id="login-text">登录</span>
+                <div id="login-spinner" class="loading" style="display: none; margin-left: 0.5rem;"></div>
+            </button>
+            
+            <p style="text-align: center; font-size: 0.75rem; color: #64748b; margin-top: 1rem;">
+                首次使用将自动创建账户
+            </p>
+        </form>
+    </div>
+</div>
+
+<!-- 主应用界面 -->
+<div id="app-container" class="app-container">
+    <!-- 用户信息栏 -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="user-info">
+                    <span>用户:</span>
+                    <span id="current-user" class="user-name"></span>
+                </div>
+                <div class="header-actions">
+                    <button id="sync-btn" class="header-btn">
+                        <div id="sync-spinner" class="loading" style="display: none; margin-right: 0.25rem;"></div>
+                        <span id="sync-text">同步</span>
+                    </button>
+                    <button id="logout-btn" class="header-btn danger">退出</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container" style="padding-top: 1rem; padding-bottom: 3rem;">
+        <!-- 标题 -->
+        <div style="text-align: center; margin-bottom: 1rem;">
+            <h1 style="font-size: 1.5rem; font-weight: 700; color: #1e293b; margin-bottom: 0.5rem;">🎓 考研知识点记录本</h1>
+            <p style="color: #64748b; font-size: 0.875rem;">高效记录，系统复习，成功上岸</p>
+        </div>
+
+        <!-- 统计信息 -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">总知识点</div>
+                <div id="total-knowledge" class="stat-value" style="color: #3b82f6;">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">学习天数</div>
+                <div id="study-days" class="stat-value" style="color: #10b981;">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">今日复习</div>
+                <div id="today-knowledge" class="stat-value" style="color: #f59e0b;">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">已掌握</div>
+                <div id="mastered-knowledge" class="stat-value" style="color: #22c55e;">0</div>
+            </div>
+        </div>
+
+        <!-- 添加知识点表单 -->
+        <section class="card">
+            <h2 style="font-size: 1rem; font-weight: 600; color: #374151; margin-bottom: 1rem;">添加新知识点</h2>
+            
+            <form id="knowledge-form">
+                <div class="form-group">
+                    <label for="subject-select" class="form-label">学科</label>
+                    <select id="subject-select" class="form-select" required>
+                        <option value="" disabled selected>请选择学科</option>
+                        <option value="英语">英语</option>
+                        <option value="政治">政治</option>
+                        <option value="数学">数学</option>
+                        <option value="数据结构">数据结构</option>
+                        <option value="计算机操作系统">计算机操作系统</option>
+                        <option value="计算机网络">计算机网络</option>
+                        <option value="计算机组成原理">计算机组成原理</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="title-input" id="title-label" class="form-label">知识点名称/题目</label>
+                    <input type="text" id="title-input" class="form-input" placeholder="例如：快速排序算法" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="content-input" id="content-label" class="form-label">知识点内容/解题思路</label>
+                    <textarea id="content-input" class="form-textarea" placeholder="详细记录知识点、公式、解题步骤或思路..." required></textarea>
+                </div>
+                
+                <!-- 图片上传区域 - 移动优化 -->
+                <div class="form-group">
+                    <label class="form-label">相关图片</label>
+                    <div class="image-upload-area" id="image-upload-area">
+                        <input type="file" id="image-input" accept="image/*" multiple style="display: none;">
+                        <div style="color: #64748b;">
+                            <p style="font-size: 0.875rem;">点击上传图片</p>
+                            <p style="font-size: 0.75rem; color: #9ca3af; margin-top: 0.25rem;">最多上传2张图片</p>
+                        </div>
+                    </div>
+                    <div class="image-preview-container" id="image-preview-container"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="tags-input" class="form-label">标签</label>
+                    <input type="text" id="tags-input" class="form-input" placeholder="添加标签，用空格分隔">
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-full">记录知识点</button>
+            </form>
+        </section>
+
+        <!-- 学科筛选器 -->
+        <section class="filter-section">
+            <label for="filter-subject-select" class="filter-label">筛选:</label>
+            <select id="filter-subject-select" class="form-select filter-select">
+                <option value="">全部学科</option>
+                <option value="英语">英语</option>
+                <option value="政治">政治</option>
+                <option value="数学">数学</option>
+                <option value="数据结构">数据结构</option>
+                <option value="计算机操作系统">计算机操作系统</option>
+                <option value="计算机网络">计算机网络</option>
+                <option value="计算机组成原理">计算机组成原理</option>
+            </select>
+            <button id="clear-filter-btn" class="clear-filter-btn">清除</button>
+        </section>
+
+        <!-- 知识点列表 -->
+        <section id="knowledge-list-container">
+            <!-- 知识点将在这里动态插入 -->
+        </section>
+    </div>
+</div>
+
+<!-- 图片预览模态框 -->
+<div id="image-preview-modal" class="image-preview-modal">
+    <div class="image-preview-content">
+        <button class="image-preview-close" id="image-preview-close">&times;</button>
+        <button class="image-preview-nav prev" id="image-preview-prev">‹</button>
+        <button class="image-preview-nav next" id="image-preview-next">›</button>
+        <img id="image-preview-img" src="" alt="预览图片">
+        <div class="image-preview-counter" id="image-preview-counter">1 / 1</div>
+    </div>
+</div>
+
+<!-- 提示消息 -->
+<div id="encouragement-toast" class="toast">
+    <span id="encouragement-text"></span>
+</div>
+
+<!-- 同步状态 -->
+<div id="sync-status" class="sync-status">
+    <span id="sync-status-text">同步中...</span>
+</div>
+
+<script>
+// Firebase 配置
+const firebaseConfig = {
+    apiKey: "AIzaSyBPLuMktx7vBuqmh6KzIyRlNHK4yh4j5OY",
+    authDomain: "words-43d1b.firebaseapp.com",
+    databaseURL: "https://words-43d1b-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "words-43d1b",
+    storageBucket: "words-43d1b.firebasestorage.app",
+    messagingSenderId: "992209854334",
+    appId: "1:992209854334:web:e862a34544b49a243e1d2f",
+    measurementId: "G-982EDQG7X0"
+};
+
+// 应用状态
+let database = null;
+let firebaseAvailable = false;
+let currentUser = null;
+let knowledgeData = {};
+let isOnline = navigator.onLine;
+let useLocalMode = false;
+let currentFilterSubject = "";
+let uploadedImages = [];
+let currentPreviewImageIndex = 0;
+let currentPreviewImages = [];
+
+// 简化的图片压缩函数 - 移动优化
+function compressImage(file, maxWidth = 600, maxHeight = 400, quality = 0.5) {
+    return new Promise((resolve) => {
+        // 移动设备上限制图片大小
+        if (file.size > 2 * 1024 * 1024) { // 2MB
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            const img = new Image();
+            
+            img.onload = () => {
+                let { width, height } = img;
+                
+                // 按比例缩小
+                if (width > maxWidth || height > maxHeight) {
+                    const ratio = Math.min(maxWidth / width, maxHeight / height);
+                    width *= ratio;
+                    height *= ratio;
+                }
+                
+                canvas.width = width;
+                canvas.height = height;
+                
+                // 填充白色背景
+                ctx.fillStyle = '#FFFFFF';
+                ctx.fillRect(0, 0, width, height);
+                
+                // 绘制图片
+                ctx.drawImage(img, 0, 0, width, height);
+                
+                // 转换为JPEG
+                canvas.toBlob(resolve, 'image/jpeg', quality);
+            };
+            
+            img.onerror = () => {
+                console.warn('图片压缩失败，使用原文件');
+                resolve(file);
+            };
+            
+            img.src = URL.createObjectURL(file);
+        } else {
+            resolve(file);
+        }
+    });
+}
+
+// 辅助函数：Promise化的FileReader
+function readFileAsDataURL(file) {
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = e => resolve(e.target.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+    });
+}
+
+// 加载状态管理
+const loadingOverlay = document.getElementById('loading-overlay');
+const loadingStatus = document.getElementById('loading-status');
+
+function showLoading(message) {
+    if (loadingStatus) {
+        loadingStatus.textContent = message;
+    }
+}
+
+function hideLoading() {
+    if (loadingOverlay) {
+        loadingOverlay.style.display = 'none';
+    }
+}
+
+// Firebase SDK 加载器 - 精简版
+class FirebaseLoader {
+    async loadFirebaseSDK() {
+        showLoading('正在加载 Firebase SDK...');
+
+        try {
+            // 设置较短的超时时间，移动端网络可能较慢
+            const timeoutPromise = new Promise((_, reject) => {
+                setTimeout(() => reject(new Error('加载超时')), 8000);
+            });
+
+            await Promise.race([
+                this.loadScript('https://www.gstatic.com/firebasejs/9.15.0/firebase-app-compat.js'),
+                timeoutPromise
+            ]);
+
+            await this.loadScript('https://www.gstatic.com/firebasejs/9.15.0/firebase-database-compat.js');
+            
+            // 减少等待时间
+            await this.delay(500);
+
+            if (typeof firebase !== 'undefined') {
+                showLoading('✅ Firebase SDK 加载成功！');
+                await this.delay(300);
+                hideLoading();
+                return true;
+            } else {
+                throw new Error('Firebase 未正确加载');
+            }
+        } catch (error) {
+            console.error('Firebase 加载失败:', error);
+            showLoading('⚠️ Firebase 加载失败，将使用本地模式');
+            await this.delay(1500);
+            hideLoading();
+            return false;
+        }
+    }
+
+    loadScript(src) {
+        return new Promise((resolve, reject) => {
+            const script = document.createElement('script');
+            script.src = src;
+            script.async = true;
+            script.onload = resolve;
+            script.onerror = reject;
+            document.head.appendChild(script);
+        });
+    }
+
+    delay(ms) {
+        return new Promise(resolve => setTimeout(resolve, ms));
+    }
+}
+
+const firebaseLoader = new FirebaseLoader();
+
+window.addEventListener('DOMContentLoaded', async () => {
+    console.log('DOM 加载完成，开始初始化应用');
+    
+    // 设置较短的超时时间
+    const initTimeout = setTimeout(() => {
+        console.log('初始化超时，强制隐藏加载界面');
+        hideLoading();
+        initializeApp(true);
+    }, 10000);
+    
+    try {
+        const firebaseLoaded = await firebaseLoader.loadFirebaseSDK();
+        clearTimeout(initTimeout);
+        console.log('初始化应用，Firebase 可用:', firebaseLoaded);
+        initializeApp(!firebaseLoaded);
+    } catch (error) {
+        clearTimeout(initTimeout);
+        console.error('初始化过程中出错:', error);
+        hideLoading();
+        initializeApp(true);
+    }
+});
+
+function initializeApp(firebaseOnly = false) {
+    hideLoading();
+    
+    if (!firebaseOnly && typeof firebase !== 'undefined') {
+        try {
+            firebase.initializeApp(firebaseConfig);
+            database = firebase.database();
+            firebaseAvailable = true;
+            console.log('Firebase 初始化成功');
+        } catch (error) {
+            console.error('Firebase 初始化失败:', error);
+        }
+    } else {
+        console.log('Firebase 不可用，将使用本地模式');
+    }
+
+    const loginContainer = document.getElementById('login-container');
+    const appContainer = document.getElementById('app-container');
+    
+    if (loginContainer) loginContainer.style.display = 'flex';
+    if (appContainer) appContainer.style.display = 'none';
+
+    if (!firebaseAvailable) {
+        const useLocalCheckbox = document.getElementById('use-local');
+        if (useLocalCheckbox) {
+            useLocalCheckbox.checked = true;
+            useLocalCheckbox.disabled = true;
+        }
+        useLocalMode = true;
+    }
+
+    initializeEventListeners();
+}
+
+function initializeEventListeners() {
+    const loginForm = document.getElementById('login-form');
+    if (loginForm) loginForm.addEventListener('submit', handleLogin);
+
+    const logoutBtn = document.getElementById('logout-btn');
+    if (logoutBtn) logoutBtn.addEventListener('click', handleLogout);
+
+    const syncBtn = document.getElementById('sync-btn');
+    if (syncBtn) syncBtn.addEventListener('click', handleSync);
+
+    const knowledgeForm = document.getElementById('knowledge-form');
+    if (knowledgeForm) knowledgeForm.addEventListener('submit', handleAddKnowledge);
+
+    const subjectSelect = document.getElementById('subject-select');
+    if (subjectSelect) subjectSelect.addEventListener('change', handleSubjectChange);
+
+    const filterSubjectSelect = document.getElementById('filter-subject-select');
+    if (filterSubjectSelect) filterSubjectSelect.addEventListener('change', handleFilterSubjectChange);
+
+    const clearFilterBtn = document.getElementById('clear-filter-btn');
+    if (clearFilterBtn) clearFilterBtn.addEventListener('click', clearFilter);
+
+    initializeImageUpload();
+    initializeImagePreviewModal();
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            hideImagePreviewModal();
+        }
+    });
+
+    window.addEventListener('online', () => {
+        isOnline = true;
+        showSyncStatus('网络已连接', 2000);
+    });
+
+    window.addEventListener('offline', () => {
+        isOnline = false;
+        showSyncStatus('网络已断开', 2000);
+    });
+}
+
+// 初始化图片上传功能
+function initializeImageUpload() {
+    const imageUploadArea = document.getElementById('image-upload-area');
+    const imageInput = document.getElementById('image-input');
+    const imagePreviewContainer = document.getElementById('image-preview-container');
+    
+    if (!imageUploadArea || !imageInput || !imagePreviewContainer) return;
+    
+    imageUploadArea.addEventListener('click', () => {
+        imageInput.click();
+    });
+    
+    imageInput.addEventListener('change', (e) => {
+        handleImageFiles(e.target.files);
+    });
+}
+
+// 处理图片文件
+async function handleImageFiles(files) {
+    const imagePreviewContainer = document.getElementById('image-preview-container');
+    if (!imagePreviewContainer) return;
+    
+    // 移动端限制图片数量
+    if (uploadedImages.length + files.length > 2) {
+        alert('最多只能上传2张图片');
+        return;
+    }
+    
+    for (let index = 0; index < files.length; index++) {
+        const file = files[index];
+        
+        if (!file.type.match('image.*')) {
+            console.error('文件类型不匹配:', file.type);
+            continue;
+        }
+        
+        // 移动端限制文件大小
+        if (file.size > 3 * 1024 * 1024) {
+            alert('图片大小不能超过3MB');
+            continue;
+        }
+        
+        try {
+            const compressedBlob = await compressImage(file);
+            const compressedFile = new File([compressedBlob], 
+                file.name.replace(/\.[^/.]+$/, '.jpg'), 
+                { type: 'image/jpeg' });
+            
+            const dataURL = await readFileAsDataURL(compressedFile);
+            
+            const imageData = {
+                id: Date.now() + Math.random(),
+                name: compressedFile.name,
+                data: dataURL
+            };
+            
+            uploadedImages.push(imageData);
+            renderImagePreviews();
+            
+        } catch (error) {
+            console.error('处理图片失败:', error);
+        }
+    }
+}
+
+// 渲染图片预览
+function renderImagePreviews() {
+    const imagePreviewContainer = document.getElementById('image-preview-container');
+    if (!imagePreviewContainer) return;
+    
+    imagePreviewContainer.innerHTML = '';
+    
+    uploadedImages.forEach(image => {
+        const previewDiv = document.createElement('div');
+        previewDiv.className = 'image-preview';
+        previewDiv.dataset.imageId = image.id;
+        
+        const img = document.createElement('img');
+        img.src = image.data;
+        img.alt = image.name;
+        
+        const removeBtn = document.createElement('button');
+        removeBtn.className = 'image-preview-remove';
+        removeBtn.innerHTML = '&times;';
+        removeBtn.onclick = () => removeImage(image.id);
+        
+        previewDiv.appendChild(img);
+        previewDiv.appendChild(removeBtn);
+        imagePreviewContainer.appendChild(previewDiv);
+    });
+}
+
+// 移除图片
+function removeImage(imageId) {
+    uploadedImages = uploadedImages.filter(img => img.id !== imageId);
+    renderImagePreviews();
+}
+
+// 初始化图片预览模态框
+function initializeImagePreviewModal() {
+    const imagePreviewModal = document.getElementById('image-preview-modal');
+    const imagePreviewClose = document.getElementById('image-preview-close');
+    const imagePreviewPrev = document.getElementById('image-preview-prev');
+    const imagePreviewNext = document.getElementById('image-preview-next');
+    
+    if (!imagePreviewModal) return;
+    
+    if (imagePreviewClose) {
+        imagePreviewClose.addEventListener('click', hideImagePreviewModal);
+    }
+    
+    imagePreviewModal.addEventListener('click', (e) => {
+        if (e.target === imagePreviewModal) {
+            hideImagePreviewModal();
+        }
+    });
+    
+    if (imagePreviewPrev) {
+        imagePreviewPrev.addEventListener('click', () => {
+            currentPreviewImageIndex = (currentPreviewImageIndex - 1 + currentPreviewImages.length) % currentPreviewImages.length;
+            updatePreviewImage();
+        });
+    }
+    
+    if (imagePreviewNext) {
+        imagePreviewNext.addEventListener('click', () => {
+            currentPreviewImageIndex = (currentPreviewImageIndex + 1) % currentPreviewImages.length;
+            updatePreviewImage();
+        });
+    }
+    
+    document.addEventListener('keydown', (e) => {
+        if (!imagePreviewModal.classList.contains('show')) return;
+        
+        if (e.key === 'ArrowLeft') {
+            currentPreviewImageIndex = (currentPreviewImageIndex - 1 + currentPreviewImages.length) % currentPreviewImages.length;
+            updatePreviewImage();
+        } else if (e.key === 'ArrowRight') {
+            currentPreviewImageIndex = (currentPreviewImageIndex + 1) % currentPreviewImages.length;
+            updatePreviewImage();
+        }
+    });
+}
+
+// 显示图片预览模态框
+function showImagePreviewModal(images, startIndex = 0) {
+    const imagePreviewModal = document.getElementById('image-preview-modal');
+    if (!imagePreviewModal || !images || images.length === 0) return;
+    
+    currentPreviewImages = images;
+    currentPreviewImageIndex = startIndex;
+    
+    updatePreviewImage();
+    imagePreviewModal.classList.add('show');
+    document.body.style.overflow = 'hidden';
+}
+
+// 隐藏图片预览模态框
+function hideImagePreviewModal() {
+    const imagePreviewModal = document.getElementById('image-preview-modal');
+    if (!imagePreviewModal) return;
+    
+    imagePreviewModal.classList.remove('show');
+    document.body.style.overflow = '';
+}
+
+// 更新预览图片
+function updatePreviewImage() {
+    const imagePreviewImg = document.getElementById('image-preview-img');
+    const imagePreviewCounter = document.getElementById('image-preview-counter');
+    const imagePreviewPrev = document.getElementById('image-preview-prev');
+    const imagePreviewNext = document.getElementById('image-preview-next');
+    
+    if (!imagePreviewImg || !currentPreviewImages || currentPreviewImages.length === 0) return;
+    
+    imagePreviewImg.src = currentPreviewImages[currentPreviewImageIndex];
+    
+    if (imagePreviewCounter) {
+        imagePreviewCounter.textContent = `${currentPreviewImageIndex + 1} / ${currentPreviewImages.length}`;
+    }
+    
+    if (currentPreviewImages.length === 1) {
+        if (imagePreviewPrev) imagePreviewPrev.style.display = 'none';
+        if (imagePreviewNext) imagePreviewNext.style.display = 'none';
+    } else {
+        if (imagePreviewPrev) imagePreviewPrev.style.display = 'flex';
+        if (imagePreviewNext) imagePreviewNext.style.display = 'flex';
+    }
+}
+
+// 处理学科筛选变化
+function handleFilterSubjectChange(e) {
+    currentFilterSubject = e.target.value;
+    renderKnowledge();
+}
+
+// 清除筛选
+function clearFilter() {
+    currentFilterSubject = "";
+    const filterSubjectSelect = document.getElementById('filter-subject-select');
+    if (filterSubjectSelect) filterSubjectSelect.value = "";
+    renderKnowledge();
+}
+
+// 根据学科更新表单标签
+function handleSubjectChange(e) {
+    const subject = e.target.value;
+    updateFormLabels(subject);
+}
+
+function updateFormLabels(subject) {
+    const titleLabel = document.getElementById('title-label');
+    const titleInput = document.getElementById('title-input');
+    const contentLabel = document.getElementById('content-label');
+    const contentInput = document.getElementById('content-input');
+
+    if (subject === '英语') {
+        titleLabel.textContent = '作文模板 / 语句';
+        titleInput.placeholder = '例如：It is universally acknowledged that...';
+        contentLabel.textContent = '中文释义 / 使用场景';
+        contentInput.placeholder = '例如：众所周知...（用于引出普遍观点）';
+    } else {
+        titleLabel.textContent = '知识点名称/题目';
+        titleInput.placeholder = '例如：快速排序算法 / 毛泽东思想活的灵魂';
+        contentLabel.textContent = '知识点内容/解题思路';
+        contentInput.placeholder = '详细记录知识点、公式、解题步骤或思路...';
+    }
+}
+
+// 登录处理
+async function handleLogin(e) {
+    e.preventDefault();
+    
+    const username = document.getElementById('username').value.trim();
+    const password = document.getElementById('password').value.trim();
+    const useLocalCheckbox = document.getElementById('use-local');
+    
+    useLocalMode = useLocalCheckbox.checked || !firebaseAvailable;
+
+    if (!username || !password) {
+        alert('请输入用户名和密码');
+        return;
+    }
+
+    const hashedPassword = hashPassword(password);
+
+    try {
+        const loginText = document.getElementById('login-text');
+        const loginSpinner = document.getElementById('login-spinner');
+        const loginBtn = document.getElementById('login-btn');
+
+        if (loginText) loginText.style.display = 'none';
+        if (loginSpinner) loginSpinner.style.display = 'inline-block';
+        if (loginBtn) loginBtn.disabled = true;
+
+        showSyncStatus('登录中...');
+        console.log(`尝试登录用户: ${username}, 使用本地模式: ${useLocalMode}`);
+
+        if (useLocalMode) {
+            currentUser = username;
+            knowledgeData = JSON.parse(localStorage.getItem('knowledge_' + username) || '{}');
+            console.log('本地存储模式登录成功');
+            showApp();
+        } else {
+            if (!database) throw new Error('Firebase 未初始化');
+            const userRef = database.ref('users/' + username);
+            const snapshot = await userRef.once('value');
+
+            if (snapshot.exists()) {
+                const userData = snapshot.val();
+                if (userData.password === hashedPassword) {
+                    currentUser = username;
+                    await loadUserKnowledge();
+                    showApp();
+                } else {
+                    alert('密码错误');
+                }
+            } else {
+                await userRef.set({
+                    password: hashedPassword,
+                    createdAt: new Date().toISOString(),
+                    lastLogin: new Date().toISOString()
+                });
+                currentUser = username;
+                knowledgeData = {};
+                showApp();
+            }
+        }
+    } catch (error) {
+        console.error('登录错误:', error);
+        if (!useLocalMode) {
+            const useLocalFallback = confirm(`云端登录失败: ${error.message}\n\n是否使用本地存储模式？\n（数据将保存在浏览器中，无法跨设备同步）`);
+            if (useLocalFallback) {
+                useLocalMode = true;
+                const useLocalCheckbox = document.getElementById('use-local');
+                if (useLocalCheckbox) useLocalCheckbox.checked = true;
+                currentUser = username;
+                knowledgeData = JSON.parse(localStorage.getItem('knowledge_' + username) || '{}');
+                showApp();
+            } else {
+                alert('登录失败，请重试');
+            }
+        } else {
+            alert('登录失败: ' + error.message);
+        }
+    } finally {
+        const loginText = document.getElementById('login-text');
+        const loginSpinner = document.getElementById('login-spinner');
+        const loginBtn = document.getElementById('login-btn');
+        if (loginText) loginText.style.display = 'inline';
+        if (loginSpinner) loginSpinner.style.display = 'none';
+        if (loginBtn) loginBtn.disabled = false;
+        showSyncStatus('');
+    }
+}
+
+// 退出登录
+function handleLogout() {
+    if (confirm('确定要退出登录吗？')) {
+        currentUser = null;
+        knowledgeData = {};
+        currentFilterSubject = "";
+        
+        const loginContainer = document.getElementById('login-container');
+        const appContainer = document.getElementById('app-container');
+        const usernameInput = document.getElementById('username');
+        const passwordInput = document.getElementById('password');
+        const useLocalCheckbox = document.getElementById('use-local');
+        
+        if (loginContainer) loginContainer.style.display = 'flex';
+        if (appContainer) appContainer.style.display = 'none';
+        if (usernameInput) usernameInput.value = '';
+        if (passwordInput) passwordInput.value = '';
+        if (useLocalCheckbox) useLocalCheckbox.checked = false;
+    }
+}
+
+// 显示主应用
+function showApp() {
+    const loginContainer = document.getElementById('login-container');
+    const appContainer = document.getElementById('app-container');
+    const currentUserSpan = document.getElementById('current-user');
+    
+    if (loginContainer) loginContainer.style.display = 'none';
+    if (appContainer) appContainer.style.display = 'block';
+    if (currentUserSpan) {
+        currentUserSpan.textContent = currentUser + (useLocalMode || !firebaseAvailable ? ' (本地模式)' : '');
+    }
+    
+    renderKnowledge();
+}
+
+// 加载用户数据
+async function loadUserKnowledge() {
+    if (!currentUser) return;
+    if (useLocalMode || !firebaseAvailable) {
+        knowledgeData = JSON.parse(localStorage.getItem('knowledge_' + currentUser) || '{}');
+        return;
+    }
+    try {
+        showSyncStatus('加载数据...');
+        const knowledgeRef = database.ref('knowledge/' + currentUser);
+        const snapshot = await knowledgeRef.once('value');
+        knowledgeData = snapshot.val() || {};
+        database.ref('users/' + currentUser + '/lastLogin').set(new Date().toISOString());
+    } catch (error) {
+        console.error('加载数据错误:', error);
+        showSyncStatus('加载数据失败', 2000);
+        knowledgeData = {};
+    }
+}
+
+// 简化的同步函数
+async function handleSync() {
+    if (!currentUser) {
+        console.log('❌ 未登录');
+        showSyncStatus('未登录', 2000);
+        return;
+    }
+    
+    if (useLocalMode || !firebaseAvailable) {
+        console.log('ℹ️ 当前在本地模式，无需同步');
+        showSyncStatus('本地存储模式，无需同步', 2000);
+        return;
+    }
+    
+    if (!isOnline) {
+        console.log('❌ 网络未连接');
+        showSyncStatus('网络未连接', 2000);
+        return;
+    }
+    
+    try {
+        const syncText = document.getElementById('sync-text');
+        const syncSpinner = document.getElementById('sync-spinner');
+        if (syncText) syncText.style.display = 'none';
+        if (syncSpinner) syncSpinner.style.display = 'inline-block';
+        showSyncStatus('同步中...');
+        
+        // 检查数据大小
+        const dataStr = JSON.stringify(knowledgeData);
+        const dataSize = dataStr.length;
+        
+        if (dataSize > 5 * 1024 * 1024) { // 5MB
+            throw new Error('数据过大，请减少图片数量或大小');
+        }
+        
+        await database.ref('knowledge/' + currentUser).set(knowledgeData);
+        showSyncStatus('同步成功', 1500);
+        
+    } catch (error) {
+        console.error('同步错误:', error);
+        showSyncStatus('同步失败: ' + error.message, 3000);
+        
+        if (confirm('云端同步失败，是否保存到本地？\n\n错误信息：' + error.message)) {
+            localStorage.setItem('knowledge_' + currentUser, JSON.stringify(knowledgeData));
+            showSyncStatus('已保存到本地', 1500);
+        }
+    } finally {
+        const syncText = document.getElementById('sync-text');
+        const syncSpinner = document.getElementById('sync-spinner');
+        if (syncText) syncText.style.display = 'inline';
+        if (syncSpinner) syncSpinner.style.display = 'none';
+    }
+}
+
+// 渲染知识点列表
+function renderKnowledge() {
+    const knowledgeListContainer = document.getElementById('knowledge-list-container');
+    if (!knowledgeListContainer) return;
+    
+    knowledgeListContainer.innerHTML = '';
+    const sortedDates = Object.keys(knowledgeData).sort((a, b) => new Date(b) - new Date(a));
+
+    const filteredKnowledgeData = {};
+    
+    if (currentFilterSubject) {
+        sortedDates.forEach(dateStr => {
+            const dayKnowledge = knowledgeData[dateStr].filter(k => k.subject === currentFilterSubject);
+            if (dayKnowledge.length > 0) {
+                filteredKnowledgeData[dateStr] = dayKnowledge;
+            }
+        });
+    } else {
+        sortedDates.forEach(dateStr => {
+            filteredKnowledgeData[dateStr] = knowledgeData[dateStr];
+        });
+    }
+
+    const filteredSortedDates = Object.keys(filteredKnowledgeData).sort((a, b) => new Date(b) - new Date(a));
+
+    if (filteredSortedDates.length === 0) {
+        knowledgeListContainer.innerHTML = '<div class="card"><p style="text-align: center; color: #64748b;">' + 
+            (currentFilterSubject ? `没有找到 "${currentFilterSubject}" 学科的知识点` : '还没有记录任何知识点，快来添加第一个吧！') + 
+            '</p></div>';
+        updateStats();
+        return;
+    }
+
+    // 移动端限制显示数量
+    const maxDatesToShow = window.innerWidth < 768 ? 5 : 10;
+    const limitedDates = filteredSortedDates.slice(0, maxDatesToShow);
+
+    limitedDates.forEach(dateStr => {
+        let dayKnowledge = filteredKnowledgeData[dateStr];
+        const dateObj = new Date(dateStr + 'T00:00:00');
+        const formattedDate = dateObj.toLocaleDateString('zh-CN', { month: 'short', day: 'numeric' });
+
+        const daySection = document.createElement('div');
+        daySection.className = 'card';
+
+        const dateHeader = document.createElement('h3');
+        dateHeader.style.cssText = 'font-size: 0.9rem; font-weight: 600; color: #374151; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.5rem; margin-bottom: 0.5rem;';
+        dateHeader.textContent = `${formattedDate} (${dayKnowledge.length} 个)`;
+        daySection.appendChild(dateHeader);
+
+        // 移动端限制每个日期显示的知识点数量
+        const maxKnowledgeToShow = window.innerWidth < 768 ? 2 : 5;
+        const limitedKnowledge = dayKnowledge.slice(0, maxKnowledgeToShow);
+
+        limitedKnowledge.forEach(knowledge => {
+            const knowledgeItem = createKnowledgeItem(knowledge, dateStr);
+            daySection.appendChild(knowledgeItem);
+        });
+
+        // 如果有更多知识点，显示"查看更多"按钮
+        if (dayKnowledge.length > maxKnowledgeToShow) {
+            const moreBtn = document.createElement('button');
+            moreBtn.textContent = `查看全部 ${dayKnowledge.length} 个知识点`;
+            moreBtn.className = 'btn';
+            moreBtn.style.cssText = 'width: 100%; margin-top: 0.5rem; background-color: #f3f4f6; color: #374151; font-size: 0.875rem;';
+            moreBtn.onclick = () => {
+                // 清除当前内容
+                daySection.innerHTML = '';
+                
+                // 重新添加日期标题
+                daySection.appendChild(dateHeader);
+                
+                // 添加所有知识点
+                dayKnowledge.forEach(knowledge => {
+                    const knowledgeItem = createKnowledgeItem(knowledge, dateStr);
+                    daySection.appendChild(knowledgeItem);
+                });
+            };
+            daySection.appendChild(moreBtn);
+        }
+
+        knowledgeListContainer.appendChild(daySection);
+    });
+
+    // 如果有更多日期，显示"加载更多"按钮
+    if (filteredSortedDates.length > maxDatesToShow) {
+        const loadMoreBtn = document.createElement('button');
+        loadMoreBtn.textContent = `加载更多日期`;
+        loadMoreBtn.className = 'btn';
+        loadMoreBtn.style.cssText = 'width: 100%; margin-top: 0.5rem; background-color: #f3f4f6; color: #374151;';
+        loadMoreBtn.onclick = () => {
+            // 增加显示的日期数量
+            const newMaxDatesToShow = maxDatesToShow + 5;
+            renderKnowledgeWithLimit(newMaxDatesToShow);
+        };
+        knowledgeListContainer.appendChild(loadMoreBtn);
+    }
+
+    updateStats();
+}
+
+// 使用限制数量的渲染
+function renderKnowledgeWithLimit(limit) {
+    const knowledgeListContainer = document.getElementById('knowledge-list-container');
+    if (!knowledgeListContainer) return;
+    
+    knowledgeListContainer.innerHTML = '';
+    const sortedDates = Object.keys(knowledgeData).sort((a, b) => new Date(b) - new Date(a));
+
+    const filteredKnowledgeData = {};
+    
+    if (currentFilterSubject) {
+        sortedDates.forEach(dateStr => {
+            const dayKnowledge = knowledgeData[dateStr].filter(k => k.subject === currentFilterSubject);
+            if (dayKnowledge.length > 0) {
+                filteredKnowledgeData[dateStr] = dayKnowledge;
+            }
+        });
+    } else {
+        sortedDates.forEach(dateStr => {
+            filteredKnowledgeData[dateStr] = knowledgeData[dateStr];
+        });
+    }
+
+    const filteredSortedDates = Object.keys(filteredKnowledgeData).sort((a, b) => new Date(b) - new Date(a));
+    const limitedDates = filteredSortedDates.slice(0, limit);
+
+    limitedDates.forEach(dateStr => {
+        let dayKnowledge = filteredKnowledgeData[dateStr];
+        const dateObj = new Date(dateStr + 'T00:00:00');
+        const formattedDate = dateObj.toLocaleDateString('zh-CN', { month: 'short', day: 'numeric' });
+
+        const daySection = document.createElement('div');
+        daySection.className = 'card';
+
+        const dateHeader = document.createElement('h3');
+        dateHeader.style.cssText = 'font-size: 0.9rem; font-weight: 600; color: #374151; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.5rem; margin-bottom: 0.5rem;';
+        dateHeader.textContent = `${formattedDate} (${dayKnowledge.length} 个)`;
+        daySection.appendChild(dateHeader);
+
+        dayKnowledge.forEach(knowledge => {
+            const knowledgeItem = createKnowledgeItem(knowledge, dateStr);
+            daySection.appendChild(knowledgeItem);
+        });
+
+        knowledgeListContainer.appendChild(daySection);
+    });
+
+    // 如果还有更多日期，继续显示"加载更多"按钮
+    if (filteredSortedDates.length > limit) {
+        const loadMoreBtn = document.createElement('button');
+        loadMoreBtn.textContent = `加载更多日期`;
+        loadMoreBtn.className = 'btn';
+        loadMoreBtn.style.cssText = 'width: 100%; margin-top: 0.5rem; background-color: #f3f4f6; color: #374151;';
+        loadMoreBtn.onclick = () => {
+            renderKnowledgeWithLimit(limit + 5);
+        };
+        knowledgeListContainer.appendChild(loadMoreBtn);
+    }
+
+    updateStats();
+}
+
+// 创建知识点项
+function createKnowledgeItem(knowledge, dateStr) {
+    const knowledgeItem = document.createElement('div');
+    knowledgeItem.className = `knowledge-item ${knowledge.mastered ? 'mastered' : ''}`;
+    knowledgeItem.dataset.date = dateStr;
+    knowledgeItem.dataset.id = knowledge.id;
+
+    const knowledgeHeaderDiv = document.createElement('div');
+    knowledgeHeaderDiv.className = 'knowledge-header';
+
+    const knowledgeTitle = document.createElement('h4');
+    knowledgeTitle.className = 'knowledge-title';
+    knowledgeTitle.innerHTML = `${knowledge.title} <span style="font-size:0.8em; color: #3b82f6; font-weight:500;">[${knowledge.subject}]</span>`;
+
+    const actionButtons = document.createElement('div');
+    actionButtons.className = 'knowledge-actions';
+
+    const masterBtn = document.createElement('button');
+    masterBtn.className = 'knowledge-btn';
+    masterBtn.innerHTML = knowledge.mastered ? '✅' : '○';
+    masterBtn.title = knowledge.mastered ? '标记为未掌握' : '标记为已掌握';
+    masterBtn.onclick = () => toggleMastered(dateStr, knowledge.id);
+
+    const deleteBtn = document.createElement('button');
+    deleteBtn.className = 'knowledge-btn';
+    deleteBtn.innerHTML = '🗑️';
+    deleteBtn.title = '删除';
+    deleteBtn.onclick = () => deleteKnowledge(dateStr, knowledge.id);
+
+    actionButtons.appendChild(masterBtn);
+    actionButtons.appendChild(deleteBtn);
+    knowledgeHeaderDiv.appendChild(knowledgeTitle);
+    knowledgeHeaderDiv.appendChild(actionButtons);
+    knowledgeItem.appendChild(knowledgeHeaderDiv);
+
+    const contentP = document.createElement('div');
+    contentP.className = 'knowledge-content';
+    contentP.textContent = knowledge.content;
+    knowledgeItem.appendChild(contentP);
+    
+    if (knowledge.images && knowledge.images.length > 0) {
+        const imagesDiv = document.createElement('div');
+        imagesDiv.className = 'knowledge-images';
+        
+        // 移动端限制显示的图片数量
+        const maxImagesToShow = window.innerWidth < 768 ? 1 : 2;
+        const limitedImages = knowledge.images.slice(0, maxImagesToShow);
+        
+        limitedImages.forEach((image, index) => {
+            const imageContainer = document.createElement('div');
+            imageContainer.className = 'knowledge-image';
+            
+            const img = document.createElement('img');
+            img.src = image.data;
+            img.alt = image.name;
+            img.onclick = () => showImagePreviewModal(knowledge.images.map(img => img.data), index);
+            
+            imageContainer.appendChild(img);
+            imagesDiv.appendChild(imageContainer);
+        });
+        
+        // 如果有更多图片，显示提示
+        if (knowledge.images.length > maxImagesToShow) {
+            const moreImagesText = document.createElement('div');
+            moreImagesText.textContent = `还有 ${knowledge.images.length - maxImagesToShow} 张图片`;
+            moreImagesText.style.cssText = 'font-size: 0.75rem; color: #64748b; margin-left: 0.5rem;';
+            imagesDiv.appendChild(moreImagesText);
+        }
+        
+        knowledgeItem.appendChild(imagesDiv);
+    }
+    
+    if (knowledge.tags && knowledge.tags.length > 0) {
+        const tagsDiv = document.createElement('div');
+        tagsDiv.className = 'knowledge-tags';
+        
+        // 移动端限制显示的标签数量
+        const maxTagsToShow = window.innerWidth < 768 ? 2 : 3;
+        const limitedTags = knowledge.tags.slice(0, maxTagsToShow);
+        
+        limitedTags.forEach(tag => {
+            const tagSpan = document.createElement('span');
+            tagSpan.className = 'knowledge-tag';
+            tagSpan.textContent = tag;
+            tagsDiv.appendChild(tagSpan);
+        });
+        
+        // 如果有更多标签，显示提示
+        if (knowledge.tags.length > maxTagsToShow) {
+            const moreTagsText = document.createElement('span');
+            moreTagsText.textContent = `+${knowledge.tags.length - maxTagsToShow}`;
+            moreTagsText.style.cssText = 'font-size: 0.75rem; color: #64748b;';
+            tagsDiv.appendChild(moreTagsText);
+        }
+        
+        knowledgeItem.appendChild(tagsDiv);
+    }
+
+    return knowledgeItem;
+}
+
+// 更新统计
+function updateStats() {
+    let totalKnowledge = 0;
+    let masteredKnowledge = 0;
+    const today = new Date().toISOString().split('T')[0];
+    let todayKnowledgeCount = 0;
+
+    const dates = Object.keys(knowledgeData);
+    dates.forEach(date => {
+        const dayKnowledge = knowledgeData[date];
+        
+        const filteredKnowledge = currentFilterSubject 
+            ? dayKnowledge.filter(k => k.subject === currentFilterSubject)
+            : dayKnowledge;
+            
+        totalKnowledge += filteredKnowledge.length;
+        filteredKnowledge.forEach(k => { if (k.mastered) masteredKnowledge++; });
+        if (date === today) {
+            todayKnowledgeCount = filteredKnowledge.length;
+        }
+    });
+
+    const totalKnowledgeEl = document.getElementById('total-knowledge');
+    const studyDaysEl = document.getElementById('study-days');
+    const todayKnowledgeEl = document.getElementById('today-knowledge');
+    const masteredKnowledgeEl = document.getElementById('mastered-knowledge');
+
+    if (totalKnowledgeEl) totalKnowledgeEl.textContent = totalKnowledge;
+    if (studyDaysEl) studyDaysEl.textContent = dates.length;
+    if (todayKnowledgeEl) todayKnowledgeEl.textContent = todayKnowledgeCount;
+    if (masteredKnowledgeEl) masteredKnowledgeEl.textContent = masteredKnowledge;
+}
+
+// 删除知识点
+async function deleteKnowledge(date, id) {
+    const idStr = String(id);
+    if (confirm('确定要删除这个知识点吗？')) {
+        knowledgeData[date] = knowledgeData[date].filter(k => String(k.id) !== idStr);
+        if (knowledgeData[date].length === 0) {
+            delete knowledgeData[date];
+        }
+        
+        // 保存数据
+        if (useLocalMode || !firebaseAvailable) {
+            localStorage.setItem('knowledge_' + currentUser, JSON.stringify(knowledgeData));
+            showSyncStatus('已保存到本地', 1500);
+        } else {
+            if (isOnline) {
+                await handleSync();
+            } else {
+                localStorage.setItem('knowledge_' + currentUser, JSON.stringify(knowledgeData));
+                showSyncStatus('离线模式，数据将在网络恢复后同步', 3000);
+            }
+        }
+        
+        renderKnowledge();
+        showRandomEncouragement();
+    }
+}
+
+// 切换掌握状态
+async function toggleMastered(date, id) {
+    const idStr = String(id);
+    const knowledge = knowledgeData[date].find(k => String(k.id) === idStr);
+    if (knowledge) {
+        knowledge.mastered = !knowledge.mastered;
+        
+        // 保存数据
+        if (useLocalMode || !firebaseAvailable) {
+            localStorage.setItem('knowledge_' + currentUser, JSON.stringify(knowledgeData));
+            showSyncStatus('已保存到本地', 1500);
+        } else {
+            if (isOnline) {
+                await handleSync();
+            } else {
+                localStorage.setItem('knowledge_' + currentUser, JSON.stringify(knowledgeData));
+                showSyncStatus('离线模式，数据将在网络恢复后同步', 3000);
+            }
+        }
+        
+        renderKnowledge();
+    }
+}
+
+// 添加知识点
+async function handleAddKnowledge(e) {
+    e.preventDefault();
+
+    const subjectSelect = document.getElementById('subject-select');
+    const titleInput = document.getElementById('title-input');
+    const contentInput = document.getElementById('content-input');
+    const tagsInput = document.getElementById('tags-input');
+    const knowledgeForm = document.getElementById('knowledge-form');
+
+    const subjectText = subjectSelect.value;
+    const titleText = titleInput.value.trim();
+    const contentText = contentInput.value.trim();
+    const tagsText = tagsInput.value.trim();
+
+    if (!subjectText || !titleText || !contentText) return;
+
+    // 移动端限制图片大小
+    let totalImageSize = 0;
+    uploadedImages.forEach(img => {
+        totalImageSize += img.data.length;
+    });
+
+    if (totalImageSize > 2 * 1024 * 1024) { // 2MB
+        alert('图片数据过大，请减少图片数量或大小');
+        return;
+    }
+
+    const today = new Date().toISOString().split('T')[0];
+    if (!knowledgeData[today]) {
+        knowledgeData[today] = [];
+    }
+
+    const tags = tagsText ? tagsText.split(' ').filter(tag => tag.trim() !== '') : [];
+
+    const newKnowledge = {
+        id: Date.now(),
+        subject: subjectText,
+        title: titleText,
+        content: contentText,
+        tags: tags,
+        mastered: false,
+        createdAt: new Date().toISOString(),
+        images: [...uploadedImages]
+    };
+
+    knowledgeData[today].unshift(newKnowledge);
+
+    if (knowledgeForm) knowledgeForm.reset();
+    if (titleInput) titleInput.focus();
+
+    updateFormLabels('');
+
+    uploadedImages = [];
+    renderImagePreviews();
+
+    renderKnowledge();
+    showRandomEncouragement();
+
+    // 保存数据
+    if (useLocalMode || !firebaseAvailable) {
+        localStorage.setItem('knowledge_' + currentUser, JSON.stringify(knowledgeData));
+        showSyncStatus('已保存到本地', 1500);
+    } else {
+        if (isOnline) {
+            await handleSync();
+        } else {
+            localStorage.setItem('knowledge_' + currentUser, JSON.stringify(knowledgeData));
+            showSyncStatus('离线模式，数据将在网络恢复后同步', 3000);
+        }
+    }
+}
+
+// 显示随机鼓励
+function showRandomEncouragement() {
+    const encouragements = [
+        "又掌握一个知识点，离成功更近一步！",
+        "坚持就是胜利，加油！",
+        "你的知识体系正在稳步构建！",
+        "Excellent! Keep it up!",
+        "今日的努力，是明日的底气！",
+        "今天的你比昨天更博学了！",
+        "Amazing! 每个知识点都是一块基石。",
+        "持之以恒，终将上岸！",
+        "你的汗水，时间看得见！",
+        "又为梦想添砖加瓦了！"
+    ];
+
+    const toast = document.getElementById('encouragement-toast');
+    const encouragementText = document.getElementById('encouragement-text');
+
+    if (toast && encouragementText) {
+        const randomIndex = Math.floor(Math.random() * encouragements.length);
+        const message = encouragements[randomIndex];
+        encouragementText.textContent = message;
+
+        toast.classList.add('show');
+
+        setTimeout(() => {
+            toast.classList.remove('show');
+        }, 2000);
+    }
+}
+
+// 显示同步状态
+function showSyncStatus(message, duration = 2000) {
+    const syncStatus = document.getElementById('sync-status');
+    const syncStatusText = document.getElementById('sync-status-text');
+
+    if (syncStatus && syncStatusText) {
+        syncStatusText.textContent = message;
+        syncStatus.classList.add('show');
+        setTimeout(() => {
+            syncStatus.classList.remove('show');
+        }, duration);
+    }
+}
+
+// 密码哈希
+function hashPassword(password) {
+    let hash = 0;
+    for (let i = 0; i < password.length; i++) {
+        const char = password.charCodeAt(i);
+        hash = ((hash << 5) - hash) + char;
+        hash = hash & hash;
+    }
+    return hash.toString();
+}
+
+console.log('考研知识点记录本应用初始化完成 - 云端精简版');
+</script>
+
+</body>
+</html>
